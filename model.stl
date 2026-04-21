@@ -1,86 +1,126 @@
-solid cube
+solid glitch
+
   facet normal 0 0 -1
     outer loop
       vertex 0 0 0
-      vertex 10 10 0
-      vertex 10 0 0
+      vertex 20 0 0
+      vertex 20 20 0
     endloop
   endfacet
   facet normal 0 0 -1
     outer loop
       vertex 0 0 0
-      vertex 0 10 0
-      vertex 10 10 0
+      vertex 20 20 0
+      vertex 0 20 0
     endloop
   endfacet
+
+  facet normal 0 -0.998 -0.047
+    outer loop
+      vertex 0 0 0
+      vertex 20 0 0
+      vertex 23 -1 21
+    endloop
+  endfacet
+  facet normal 0.057 -0.993 -0.110
+    outer loop
+      vertex 0 0 0
+      vertex 23 -1 21
+      vertex -2 -2 17
+    endloop
+  endfacet
+
+  facet normal 0.998 0 0.065
+    outer loop
+      vertex 20 0 0
+      vertex 20 20 0
+      vertex 23 -1 21
+    endloop
+  endfacet
+
+  facet normal 0 1 0.05
+    outer loop
+      vertex 20 20 0
+      vertex 0 20 0
+      vertex -1 21 16
+    endloop
+  endfacet
+  facet normal 0 1 0.05
+    outer loop
+      vertex 20 20 0
+      vertex -1 21 16
+      vertex 22 22 19
+    endloop
+  endfacet
+
+  facet normal -0.991 0 0.131
+    outer loop
+      vertex 0 20 0
+      vertex 0 0 0
+      vertex -2 -2 17
+    endloop
+  endfacet
+  facet normal -0.988 0.05 0.144
+    outer loop
+      vertex 0 20 0
+      vertex -2 -2 17
+      vertex -1 21 16
+    endloop
+  endfacet
+
+  facet normal 0.707 -0.707 0
+    outer loop
+      vertex 23 -1 21
+      vertex 20 0 0
+      vertex 65 -55 8
+    endloop
+  endfacet
+
+  facet normal -0.408 0.408 0.816
+    outer loop
+      vertex 10 10 20
+      vertex -35 40 -15
+      vertex 11 9 18
+    endloop
+  endfacet
+
+  facet normal 0 0.707 0.707
+    outer loop
+      vertex -10 10 -10
+      vertex 30 10 -10
+      vertex 10 10 45
+    endloop
+  endfacet
+
   facet normal 0 0 1
     outer loop
-      vertex 0 0 10
-      vertex 10 0 10
-      vertex 10 10 10
+      vertex 5 5 8
+      vertex 15 5 8
+      vertex 10 15 8
     endloop
   endfacet
-  facet normal 0 0 1
+  facet normal 0 0 -1
     outer loop
-      vertex 0 0 10
-      vertex 10 10 10
-      vertex 0 10 10
+      vertex 5 5 8
+      vertex 10 15 8
+      vertex 15 5 8
     endloop
   endfacet
-  facet normal 0 -1 0
-    outer loop
-      vertex 0 0 0
-      vertex 10 0 0
-      vertex 10 0 10
-    endloop
-  endfacet
-  facet normal 0 -1 0
-    outer loop
-      vertex 0 0 0
-      vertex 10 0 10
-      vertex 0 0 10
-    endloop
-  endfacet
+
   facet normal 0 1 0
     outer loop
-      vertex 0 10 0
-      vertex 10 10 10
       vertex 10 10 0
-    endloop
-  endfacet
-  facet normal 0 1 0
-    outer loop
-      vertex 0 10 0
-      vertex 0 10 10
+      vertex 10 10 20
       vertex 10 10 10
     endloop
   endfacet
-  facet normal -1 0 0
+
+  facet normal 0.333 0.667 0.667
     outer loop
-      vertex 0 0 0
-      vertex 0 0 10
-      vertex 0 10 10
+      vertex 80 80 80
+      vertex 82 80 80
+      vertex 81 82 82
     endloop
   endfacet
-  facet normal -1 0 0
-    outer loop
-      vertex 0 0 0
-      vertex 0 10 10
-      vertex 0 10 0
-    endloop
-  endfacet
-  facet normal 1 0 0
-    outer loop
-      vertex 10 0 0
-      vertex 10 10 10
-      vertex 10 0 10
-    endloop
-  endfacet
-  facet normal 1 0 0
-    outer loop
-      vertex 10 0 0
-      vertex 10 10 0
-      vertex 10 10 10
-    endloop
-  endfacet
-endsolid cube
+
+endsolid glitch
