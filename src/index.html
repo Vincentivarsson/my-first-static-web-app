@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,134 @@
 <body>
   <main>
     <h1>ByggDialog - FAQ</h1>
+    <p class="subtitle">Ställ dina frågor om byggprojekt och dialog</p>
+
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="message assistant">
+          <div class="message-bubble">
+            Hej! Jag är ByggDialogs assistent. Hur kan jag hjälpa dig med dina frågor om byggprojekt?
+          </div>
+        </div>
+      </div>
+
+      <form class="chat-input-form" id="chatForm">
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Skriv din fråga här..."
+          rows="1"
+          required
+        ></textarea>
+        <button type="submit" class="send-button" id="sendButton">
+          Skicka
+        </button>
+      </form>
+    </div>
   </main>
+
+  <script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const sendButton = document.getElementById('sendButton');
+
+    const conversationHistory = [];
+
+    userInput.addEventListener('input', () => {
+      userInput.style.height = 'auto';
+      userInput.style.height = Math.min(userInput.scrollHeight, 120) + 'px';
+    });
+
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = `message ${role}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      bubble.textContent = text;
+      div.appendChild(bubble);
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return bubble;
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      userInput.value = '';
+      userInput.style.height = 'auto';
+      sendButton.disabled = true;
+      sendButton.textContent = '...';
+
+      appendMessage('user', text);
+      conversationHistory.push({ role: 'user', content: text });
+
+      const assistantBubble = appendMessage('assistant', '');
+      assistantBubble.classList.add('loading');
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: conversationHistory }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server svarade med ${response.status}`);
+        }
+
+        assistantBubble.classList.remove('loading');
+        let fullText = '';
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop();
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            const data = line.slice(6);
+            if (data === '[DONE]') break;
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.text) {
+                fullText += parsed.text;
+                assistantBubble.textContent = fullText;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+
+        conversationHistory.push({ role: 'assistant', content: fullText });
+      } catch (err) {
+        assistantBubble.classList.remove('loading');
+        assistantBubble.textContent = `Fel: ${err.message}`;
+        assistantBubble.classList.add('error');
+        conversationHistory.pop();
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = 'Skicka';
+        userInput.focus();
+      }
+    });
+  </script>
 </body>
 
 </html>
